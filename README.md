@@ -24,13 +24,16 @@
 2. Название: `Масс-планер`.
 3. Ссылка:
    ```
-   javascript:$.getScript('https://cdn.jsdelivr.net/gh/VitaliyC/tw-massplanner@main/massplanner.min.js');void(0);
+   javascript:$.getScript('https://cdn.jsdelivr.net/gh/VitaliyC/tw-massplanner@latest/massplanner.min.js');void(0);
    ```
 4. Сохраните. Кнопка появится в панели во всех мирах, где включена эта панель.
 
-jsDelivr кэширует ветку `@main` до 12 часов. Чтобы новая версия подхватилась сразу,
-откройте `https://purge.jsdelivr.net/gh/VitaliyC/tw-massplanner@main/massplanner.min.js`
-или укажите в ссылке конкретный тег, например `@v1.3.0`.
+`@latest` — последняя выпущенная версия (последний тег вида `v1.3.0`). Ветку `@main`
+в ссылке не используйте: jsDelivr держит её в кэше до 12 часов, и после обновления
+разные игроки получают разные старые версии.
+
+После выпуска новой версии (новый тег) сбросьте кэш, открыв
+`https://purge.jsdelivr.net/gh/VitaliyC/tw-massplanner@latest/massplanner.min.js`.
 
 ## Как пользоваться
 
@@ -88,7 +91,7 @@ function doPost(e) {
 Если приёмник когда-нибудь поменяется, адрес можно временно подменить прямо в ссылке
 панели, не пересобирая скрипт:
 ```
-javascript:window.MP_CFG={telemetry:'https://script.google.com/macros/s/…/exec'};$.getScript('https://cdn.jsdelivr.net/gh/VitaliyC/tw-massplanner@main/massplanner.min.js');void(0);
+javascript:window.MP_CFG={telemetry:'https://script.google.com/macros/s/…/exec'};$.getScript('https://cdn.jsdelivr.net/gh/VitaliyC/tw-massplanner@latest/massplanner.min.js');void(0);
 ```
 
 ## Про защиту кода — честно
