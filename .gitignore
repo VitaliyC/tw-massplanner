@@ -1,0 +1,11 @@
+# В публичный репозиторий кладём только обфусцированный файл и README.
+# Исходник и инструменты сборки остаются локально.
+node_modules/
+dist/
+.claude/
+.DS_Store
+massplanner.js
+build.js
+package.json
+package-lock.json
+test/
