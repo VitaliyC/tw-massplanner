@@ -22,15 +22,15 @@
 
 1. В игре: **Настройки → Панель быстрого доступа → Добавить ссылку**.
 2. Название: `Масс-планер`.
-3. Ссылка (если не используете статистику — можно без `window.MP_CFG`):
+3. Ссылка:
    ```
-   javascript:window.MP_CFG={telemetry:''};$.getScript('https://cdn.jsdelivr.net/gh/VitaliyC/tw-massplanner@main/massplanner.min.js');void(0);
+   javascript:$.getScript('https://cdn.jsdelivr.net/gh/VitaliyC/tw-massplanner@main/massplanner.min.js');void(0);
    ```
 4. Сохраните. Кнопка появится в панели во всех мирах, где включена эта панель.
 
 jsDelivr кэширует ветку `@main` до 12 часов. Чтобы новая версия подхватилась сразу,
 откройте `https://purge.jsdelivr.net/gh/VitaliyC/tw-massplanner@main/massplanner.min.js`
-или укажите в ссылке конкретный тег, например `@v1.1.0`.
+или укажите в ссылке конкретный тег, например `@v1.2.0`.
 
 ## Как пользоваться
 
@@ -58,39 +58,36 @@ jsDelivr кэширует ветку `@main` до 12 часов. Чтобы но
 **Результат**: вкладки «Отправки» (с обратным отсчётом и галочками «отправлено»),
 «По целям» и «Для блокнота» (готовый текст с кнопкой «Скопировать»).
 
-## Статистика использования (необязательно)
+## Статистика использования
 
-Скрипт может сообщать автору, что им пользуются: **мир и игровой ник**, версию скрипта
-и домен. Больше ничего — ни деревень, ни координат, ни пароля, ни почты.
+Скрипт сообщает автору, что им пользуются: **мир и игровой ник**, версию скрипта
+и домен. Больше ничего: ни деревень, ни координат, ни пароля, ни почты.
 
-- Пока в ссылке `telemetry` пустой — **ничего не отправляется**.
-- Когда адрес задан, в окне скрипта игроку **открыто показывается строка** о том, что
-  автор видит мир и ник. Это честно по отношению к тем, кто запускает скрипт.
+- Адрес приёмника встроен в сам скрипт, отдельно настраивать ничего не нужно.
+- В окне скрипта игроку **открыто показывается строка** о том, что автор видит мир
+  и ник. Это честно по отношению к тем, кто запускает скрипт.
 - Отправляется не чаще одного раза в 12 часов на мир.
+- Расчёт масса от статистики не зависит: если приёмник недоступен, скрипт работает
+  как обычно.
 
-### Куда собирать (бесплатно, свой Google-лист)
+Приёмник — веб-приложение Apps Script при Google-таблице автора:
 
-1. Создайте Google-таблицу. Меню **Расширения → Apps Script**.
-2. Вставьте код и сохраните:
-   ```js
-   function doPost(e) {
-     var d = {};
-     try { d = JSON.parse(e.postData.contents); } catch (err) {}
-     var ss = SpreadsheetApp.getActiveSpreadsheet();
-     var sh = ss.getSheetByName('usage') || ss.insertSheet('usage');
-     if (sh.getLastRow() === 0) sh.appendRow(['Время', 'Мир', 'Ник', 'ID', 'Версия', 'Домен']);
-     sh.appendRow([new Date(), d.world, d.player, d.pid, d.version, d.host]);
-     return ContentService.createTextOutput('ok');
-   }
-   ```
-3. **Развернуть → Новое развёртывание → Веб-приложение**. Запуск от вашего имени,
-   доступ — «Все». Скопируйте URL вида `https://script.google.com/macros/s/…/exec`.
-4. Вставьте этот URL в `telemetry` в ссылке панели:
-   ```
-   javascript:window.MP_CFG={telemetry:'https://script.google.com/macros/s/…/exec'};$.getScript('https://cdn.jsdelivr.net/gh/VitaliyC/tw-massplanner@main/massplanner.min.js');void(0);
-   ```
+```js
+function doPost(e) {
+  var d = {};
+  try { d = JSON.parse(e.postData.contents); } catch (err) {}
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('usage') || ss.insertSheet('usage');
+  sh.appendRow([new Date(), d.world, d.player, d.pid, d.version, d.host]);
+  return ContentService.createTextOutput('ok');
+}
+```
 
-Раздавайте игрокам именно эту ссылку — тогда их запуски попадут в ваш лист.
+Если приёмник когда-нибудь поменяется, адрес можно временно подменить прямо в ссылке
+панели, не пересобирая скрипт:
+```
+javascript:window.MP_CFG={telemetry:'https://script.google.com/macros/s/…/exec'};$.getScript('https://cdn.jsdelivr.net/gh/VitaliyC/tw-massplanner@main/massplanner.min.js');void(0);
+```
 
 ## Про защиту кода — честно
 
